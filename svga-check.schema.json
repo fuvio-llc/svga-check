@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "svga-check.config.json",
+  "$ref": "#/$defs/settings",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "overrides": {
+      "type": "array",
+      "description": "Other settings for some files. Later entries win.",
+      "items": {
+        "$ref": "#/$defs/settings",
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": [
+              "string",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "File patterns, relative to this file: *, ** and ?."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "settings": {
+      "properties": {
+        "preset": {
+          "enum": [
+            "default",
+            "gift",
+            "entrance",
+            "avatar-frame",
+            "bubble"
+          ]
+        },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxMemory": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "Bytes, or a size such as \"60mb\"."
+            },
+            "maxFileSize": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "Bytes, or a size such as \"60mb\"."
+            },
+            "maxPictureSide": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maxDrawnSprites": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maxOversize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "rules": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "not-svga",
+              "file-damaged",
+              "file-too-large",
+              "canvas-empty",
+              "nothing-to-play",
+              "fps-missing",
+              "fps-range",
+              "fps-uneven",
+              "sprite-frames-short",
+              "sprite-frames-long",
+              "first-frame-empty",
+              "last-frame-empty",
+              "sprite-never-visible",
+              "file-size-budget",
+              "drawn-sprites-budget",
+              "missing-picture",
+              "picture-unreadable",
+              "memory-budget",
+              "picture-oversized",
+              "picture-duplicated",
+              "picture-unused",
+              "picture-side",
+              "picture-format",
+              "picture-key-dot",
+              "audio-missing",
+              "audio-length-zero",
+              "audio-range",
+              "audio-format",
+              "audio-unused",
+              "audio-web-lite",
+              "format-1x",
+              "matte-missing",
+              "matte-order",
+              "matte-support",
+              "path-syntax",
+              "layout-offset",
+              "picture-ratio",
+              "zero-scale",
+              "sprite-key-empty",
+              "picture-scaled"
+            ]
+          },
+          "additionalProperties": {
+            "enum": [
+              "error",
+              "warning",
+              "info",
+              "off"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

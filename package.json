@@ -1,0 +1,61 @@
+{
+  "name": "svga-check",
+  "version": "0.1.0",
+  "description": "Viewer and checker for SVGA animation files: memory, missing pictures, broken audio and player differences, before the file reaches production.",
+  "keywords": [
+    "svga",
+    "animation",
+    "lint",
+    "checker",
+    "viewer",
+    "live-streaming",
+    "gift",
+    "github-action"
+  ],
+  "license": "MIT",
+  "author": "Fuvio LLC (https://svgahub.com)",
+  "homepage": "https://github.com/fuvio-llc/svga-check#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fuvio-llc/svga-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fuvio-llc/svga-check/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "svga-check": "dist/cli/main.js"
+  },
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "svga-check.schema.json"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node scripts/clean.js",
+    "build": "npm run clean && tsc -p tsconfig.json && npm run bundle",
+    "bundle": "node scripts/bundle.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p src/web/tsconfig.json --noEmit",
+    "test": "npm run typecheck && npm run build && npm run test:only",
+    "test:only": "node --test test/*.test.js",
+    "site": "node scripts/serve.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
