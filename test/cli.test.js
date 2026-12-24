@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { goodMovie, square, svga } from './helpers/synthetic.js';
 
-const program = fileURLToPath(new URL('../dist/cli/main.js', import.meta.url));
+const program = fileURLToPath(new URL('../bin/svga-check.js', import.meta.url));
 let folder;
 
 before(() => {

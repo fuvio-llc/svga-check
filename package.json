@@ -27,7 +27,7 @@
     "node": ">=20"
   },
   "bin": {
-    "svga-check": "dist/cli/main.js"
+    "svga-check": "bin/svga-check.js"
   },
   "main": "./dist/core/index.js",
   "types": "./dist/core/index.d.ts",
@@ -39,8 +39,8 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "bin",
     "dist/core",
-    "dist/cli",
     "svga-check.schema.json",
     "CHANGELOG.md"
   ],
@@ -51,7 +51,7 @@
     "bundle": "node scripts/bundle.js",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p src/web/tsconfig.json --noEmit",
     "test": "npm run typecheck && npm run build && npm run test:only",
-    "test:only": "node --test test/*.test.js",
+    "test:only": "node scripts/test.js",
     "site": "node scripts/serve.js",
     "prepack": "npm run build"
   },

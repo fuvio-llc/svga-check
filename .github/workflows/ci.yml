@@ -22,7 +22,7 @@ jobs:
       - run: npm test
         shell: bash
       - name: The built files are up to date
-        run: git diff --exit-code -- docs/app.js action/index.js
+        run: git diff --exit-code -- bin/svga-check.js docs/app.js action/index.js
 
   action:
     runs-on: ubuntu-latest
