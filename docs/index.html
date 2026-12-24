@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- connect-src 'none': the browser itself refuses to let this page send or fetch anything. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>svga-check: play and check SVGA files</title>
+    <meta name="description" content="Play an SVGA animation file in the browser and see its memory, missing pictures and player problems. The file never leaves your computer." />
+    <meta name="theme-color" content="#17211f" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body data-state="empty">
+    <header>
+      <a class="brand" href="./">svga-check</a>
+      <span id="file-name"></span>
+      <button type="button" class="open plain only-open">Open another file</button>
+      <a class="source" href="https://github.com/fuvio-llc/svga-check">Source code</a>
+    </header>
+
+    <input id="file" type="file" accept=".svga" aria-label="SVGA file" hidden />
+    <p id="status" role="status" class="visually-hidden"></p>
+
+    <main>
+      <section class="welcome only-empty">
+        <div class="invitation">
+          <h1>See what an SVGA file does before your users do</h1>
+          <p class="lead">Drop a file anywhere on this page. It plays here, together with a report.</p>
+          <button type="button" class="open primary">Choose a file</button>
+          <p class="promise">The file stays on your computer. This page has no server behind it and is not allowed to send anything.</p>
+        </div>
+        <div class="examples">
+          <h2>Things that look fine on the designer's screen</h2>
+          <ul>
+            <li>A small file whose pictures fill the memory once they are decoded</li>
+            <li>A layer that lost its picture in the export</li>
+            <li>A picture name with a dot, which iOS then cannot find</li>
+            <li>A sound entry that keeps Android from starting at all</li>
+            <li>A mask that the Flutter player does not draw</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="player only-open" aria-label="Player">
+        <div id="area" data-background="dark">
+          <canvas id="canvas" role="img" aria-label="The animation"></canvas>
+          <div class="notice"><p id="notice"></p><button type="button" id="play-anyway" hidden>Play anyway</button></div>
+        </div>
+        <div class="timeline">
+          <canvas id="strip" aria-hidden="true"></canvas>
+          <input id="scrubber" type="range" min="0" max="0" step="1" value="0" aria-label="Frame" />
+        </div>
+        <div class="controls">
+          <button type="button" id="play" class="primary">Play</button>
+          <button type="button" id="back" aria-label="One frame back">-1</button>
+          <button type="button" id="forward" aria-label="One frame forward">+1</button>
+          <button type="button" id="sound" aria-pressed="false" hidden>Sound off</button>
+          <span id="position"></span>
+          <fieldset>
+            <legend class="visually-hidden">Background</legend>
+            <label><input type="radio" name="background" value="dark" checked /><span>Dark</span></label>
+            <label><input type="radio" name="background" value="light" /><span>Light</span></label>
+            <label><input type="radio" name="background" value="checker" /><span>Checker</span></label>
+          </fieldset>
+        </div>
+        <p class="hint">Each column is one frame, as high as the number of sprites drawn in it. Keys: space, left and right, B for the background<span class="has-sound">, M for the sound</span>.</p>
+      </section>
+
+      <section class="report only-open" aria-label="Report">
+        <div class="verdict">
+          <h2 id="verdict"></h2>
+          <button type="button" id="copy" class="plain">Copy for the designer</button>
+        </div>
+        <label class="preset">Check it as
+          <select id="preset">
+            <option value="default">any animation</option>
+            <option value="gift">a gift</option>
+            <option value="entrance">an entrance</option>
+            <option value="avatar-frame">an avatar frame</option>
+            <option value="bubble">a chat bubble</option>
+          </select>
+        </label>
+        <ul id="findings"></ul>
+        <div class="readable">
+          <h2>Facts</h2>
+          <dl id="facts"></dl>
+          <h2>Sprites, heaviest picture first</h2>
+          <p class="hint">Point at one to see it outlined. Press it to keep the outline and jump to where it appears.</p>
+          <ul id="sprites"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>For a whole folder or a build: <code>npx svga-check assets/ --preset gift</code></p>
+      <p>Free and open source (MIT). Made by Fuvio LLC, <a href="https://svgahub.com">svgahub.com</a></p>
+    </footer>
+    <div class="drop" aria-hidden="true">Let go to open the file</div>
+    <noscript>This page needs JavaScript to read the file on your computer.</noscript>
+  </body>
+</html>
