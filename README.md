@@ -15,12 +15,12 @@ designer for.
 
 ## Command line
 
-Needs Node 20 or later.
+Needs Node 20 or later. The npm package is not published yet, so run it from this repository:
 
 ```sh
-npx svga-check gift.svga
-npx svga-check assets/ --preset gift --max-memory 60mb
-npx svga-check assets/ --json > report.json
+npx github:fuvio-llc/svga-check gift.svga
+npx github:fuvio-llc/svga-check assets/ --preset gift --max-memory 60mb
+npx github:fuvio-llc/svga-check assets/ --json > report.json
 ```
 
 What it prints, here for a test file:
