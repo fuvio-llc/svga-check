@@ -1,0 +1,42 @@
+name: svga-check
+description: Checks the SVGA animation files of a pull request for memory, missing pictures, broken sound and player differences.
+author: Fuvio LLC
+branding:
+  icon: film
+  color: orange
+inputs:
+  preset:
+    description: "default, gift, entrance, avatar-frame or bubble. For several kinds in one repository use the config file."
+    required: false
+  max-memory:
+    description: "Memory budget for the decoded pictures of one file, e.g. 60mb."
+    required: false
+  config:
+    description: "Settings file (default: svga-check.config.json, if there is one)."
+    required: false
+  files:
+    description: "File pattern."
+    required: false
+    default: "**/*.svga"
+  all:
+    description: "true: check every file, not only the ones the pull request changes."
+    required: false
+    default: "false"
+  strict:
+    description: "true: warnings fail the job as well."
+    required: false
+    default: "false"
+  token:
+    description: "Used to read the list of changed files."
+    required: false
+    default: ${{ github.token }}
+outputs:
+  files:
+    description: "Number of files checked."
+  errors:
+    description: "Number of files with errors."
+  warnings:
+    description: "Number of files with warnings only."
+runs:
+  using: node24
+  main: action/index.js
