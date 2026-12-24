@@ -1,0 +1,24 @@
+name: Wrong or missing result
+description: A rule reports something that is fine, or misses something that is not.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did svga-check say, and what is really the case?
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: Player and version
+      description: The player in which you see the real behaviour, for example "flutter_svga 0.0.14 on Android 14".
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of svga-check --json
+      description: It contains the names of layers and pictures. Look through it before you post it.
+      render: json
+  - type: markdown
+    attributes:
+      value: Please do not attach a file that you are not allowed to publish.

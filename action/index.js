@@ -367,17 +367,19 @@ function measureSprite(movie, sprite, index, pictures, drawnPerFrame) {
   picture?.sprites.push(index);
   let visibleFrames = 0;
   let firstVisibleFrame = -1;
+  let lastVisibleFrame = -1;
   let hasShapes = false;
   sprite.frames.forEach((frame, at) => {
     if (frame.shapes.length > 0) hasShapes = true;
     if (at >= movie.frames || !isDrawn(frame, picture !== void 0, movie, isMatte(sprite))) return;
     visibleFrames++;
     if (firstVisibleFrame < 0) firstVisibleFrame = at;
+    lastVisibleFrame = at;
     if (!isMatte(sprite)) drawnPerFrame[at]++;
     if (picture) growDrawnSize(picture, frame);
   });
   const hasAsset = findAsset(movie, sprite) !== void 0;
-  return { index, sprite, picture, hasAsset, hasShapes, visibleFrames, firstVisibleFrame };
+  return { index, sprite, picture, hasAsset, hasShapes, visibleFrames, firstVisibleFrame, lastVisibleFrame };
 }
 function growDrawnSize(picture, frame) {
   const { width, height } = drawnSize(frame);

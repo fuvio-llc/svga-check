@@ -39,8 +39,10 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist",
-    "svga-check.schema.json"
+    "dist/core",
+    "dist/cli",
+    "svga-check.schema.json",
+    "CHANGELOG.md"
   ],
   "sideEffects": false,
   "scripts": {
